@@ -1,0 +1,33 @@
+name: lint
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  markdownlint:
+    name: markdownlint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Lint Markdown
+        run: |
+          npm install -g markdownlint-cli
+          make lint
+
+      - name: Check internal links
+        run: make check-links
+
+      - name: Verify the index is up to date
+        run: |
+          make index
+          git diff --exit-code docs/INDEX.md

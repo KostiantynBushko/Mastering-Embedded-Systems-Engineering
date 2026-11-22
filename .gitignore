@@ -1,0 +1,33 @@
+# Yocto / bitbake build artifacts
+build/
+tmp/
+sstate-cache/
+downloads/
+*.log.bb
+
+# QEMU / images
+*.wic
+*.wic.gz
+*.img
+*.tar.xz
+*.rootfs.*
+
+# Toolchain / SDK
+poky/
+sources/
+toolchain/
+*.sysroot/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent tooling (local workspace state)
+.agentworkspace.json
