@@ -20,7 +20,7 @@ and understand exactly what happens between `bitbake` and the resulting image.
 | 1 | [Set-up environment](1.setup-environment.md) | Host packages, Poky clone, build directory layout |
 | 2 | [Build minimal Linux image](2.build-image.md) | `core-image-minimal`, building, and running under QEMU |
 | 3 | [Create meta layer](3.create-meta-layer.md) | Custom layer skeleton, recipes, and packing an app into the image |
-| 4 | [Add a third-party meta layer](4.add-a-third-party-meta-layer.md) | Consuming a layer you did not write, and overriding it from your own |
+| 4 | [Add a third-party meta layer](4.add-a-third-party-meta-layer.md) | Consuming a layer you did not write, and adding it to a build |
 | 5 | [Kernel config fragment](5.kernel-config-fragment.md) | Changing kernel configuration with `.cfg`/`.scc` fragments that survive a rebuild |
 
 ## Key topics
@@ -31,8 +31,8 @@ and understand exactly what happens between `bitbake` and the resulting image.
    matters.
 3. **Recipes** — `_append`, `_bbappend`, `_inc`, and the difference between
    overriding and extending.
-4. **Third-party layers** — adding a layer you did not write, reading its
-   `conf/layer.conf` contract, and overriding it from your own layer.
+4. **Third-party layers** — adding a layer you did not write and reading its
+   `conf/layer.conf` contract.
 5. **Images** — `core-image-minimal` and friends, `IMAGE_INSTALL`, and
    `WKS_FILE` for machine configuration.
 6. **Packaging your app** — a recipe that builds a C++ binary and installs it
