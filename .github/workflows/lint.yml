@@ -27,6 +27,9 @@ jobs:
       - name: Check internal links
         run: make check-links
 
+      - name: Check for hardcoded home paths
+        run: make check-paths
+
       - name: Verify the index is up to date
         run: |
           make index

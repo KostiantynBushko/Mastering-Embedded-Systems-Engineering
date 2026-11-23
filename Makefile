@@ -11,7 +11,7 @@ INDEX_FILE   := docs/INDEX.md
 MARKDOWNLINT := npx --yes markdownlint-cli
 
 .DEFAULT_GOAL := help
-.PHONY: help lint lint-fix index new-note new-lab list-modules check-links check clean
+.PHONY: help lint lint-fix index new-note new-lab list-modules check-links check-paths check clean
 
 help: ## Show this help
 	@echo "Mastering Embedded Systems Engineering - available targets:"
@@ -64,7 +64,10 @@ list-modules: ## List modules and their note counts
 check-links: ## Verify that all relative Markdown links resolve
 	@./scripts/check-links.sh
 
-check: lint check-links ## Run all checks (lint + link validation)
+check-paths: ## Verify that no hardcoded user home directories are present
+	@./scripts/check-paths.sh
+
+check: lint check-links check-paths ## Run all checks (lint + link + path validation)
 
 clean: ## Remove generated artifacts
 	@echo ">> cleaning generated files"
