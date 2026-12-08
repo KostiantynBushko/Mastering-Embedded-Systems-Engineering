@@ -11,7 +11,7 @@ INDEX_FILE   := docs/INDEX.md
 MARKDOWNLINT := npx --yes markdownlint-cli
 
 .DEFAULT_GOAL := help
-.PHONY: help lint lint-fix index new-note new-lab list-modules check-links check-paths check clean
+.PHONY: help lint lint-fix index toc toc-check new-note new-lab list-modules check-links check-paths check clean
 
 help: ## Show this help
 	@echo "Mastering Embedded Systems Engineering - available targets:"
@@ -40,12 +40,20 @@ index: ## Regenerate docs/INDEX.md (course map + note listing)
 	@./scripts/gen-index.sh > $(INDEX_FILE)
 	@echo ">> wrote $(INDEX_FILE)"
 
+toc: ## Regenerate the table of contents of every note
+	@echo ">> regenerating table of contents"
+	@./scripts/gen-toc.py
+
+toc-check: ## Verify that every table of contents is up to date
+	@./scripts/gen-toc.py --check
+
 new-note: ## Create a new note: make new-note MODULE=05-yocto TITLE="..."
 	@if [ -z "$(MODULE)" ] || [ -z "$(TITLE)" ]; then \
 		echo "error: usage: make new-note MODULE=<module-dir> TITLE=\"<title>\""; \
 		exit 1; \
 	fi
 	@./scripts/new-note.sh "$(MODULE)" "$(TITLE)"
+	@./scripts/gen-toc.py "$(MODULE_DIR)/$(MODULE)"
 
 new-lab: ## Create a new lab: make new-lab MODULE=05 TITLE="..."
 	@if [ -z "$(MODULE)" ] || [ -z "$(TITLE)" ]; then \
@@ -67,7 +75,7 @@ check-links: ## Verify that all relative Markdown links resolve
 check-paths: ## Verify that no hardcoded user home directories are present
 	@./scripts/check-paths.sh
 
-check: lint check-links check-paths ## Run all checks (lint + link + path validation)
+check: lint check-links check-paths toc-check ## Run all checks (lint + link + path + TOC validation)
 
 clean: ## Remove generated artifacts
 	@echo ">> cleaning generated files"

@@ -30,6 +30,11 @@ jobs:
       - name: Check for hardcoded home paths
         run: make check-paths
 
+      - name: Verify the tables of contents are up to date
+        run: |
+          make toc
+          git diff --exit-code modules/
+
       - name: Verify the index is up to date
         run: |
           make index

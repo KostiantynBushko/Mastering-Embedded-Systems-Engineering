@@ -16,7 +16,7 @@ make new-note MODULE=05-yocto TITLE="Add a systemd service"
 ```
 
 This creates `modules/05-yocto/<N>.add-a-systemd-service.md` with a starter
-template.
+template and generates its table of contents.
 
 ## Adding a module
 
@@ -44,6 +44,8 @@ Each lab directory contains a `README.md` with:
 ## Style rules
 
 - Start the file with a single `#` H1 heading, then use `##` and below.
+- Every note and module README carries a `## Table of contents` section.
+  Run `make toc` after adding or renaming a heading — do not write it by hand.
 - Fenced code blocks always specify a language (`shell`, `c`, `python`, `text`).
 - Shell blocks use `shell`; plain program output uses `text`.
 - One sentence per line in prose paragraphs (easier to diff and review).
