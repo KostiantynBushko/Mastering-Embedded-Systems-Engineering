@@ -81,9 +81,16 @@ fetch() {
 
 check_tools() {
     local tool
-    for tool in gcc make wget tar cpio gzip find file; do
+    # Every tool the script calls, checked before the long kernel build
+    # rather than after it.
+    for tool in gcc make wget tar cpio gzip find file \
+                mkfs.ext4 mount umount mountpoint dd tee mktemp; do
         need "$tool"
     done
+    # The root filesystem step needs root; sudo is how a normal user gets it.
+    if [ "$(id -u)" -ne 0 ]; then
+        need sudo
+    fi
 }
 
 build_kernel() {
@@ -135,10 +142,14 @@ build_initrd() {
     cp "${BUSYBOX_DIR}/busybox" "${OUT}/initrd/bin/busybox"
 
     # One symlink per applet: the binary dispatches on argv[0].
+    # "busybox" itself is skipped: it is the real binary, and a symlink
+    # from /bin/busybox to /bin/busybox points at itself.
     (
         cd "${OUT}/initrd/bin"
         for prog in $(./busybox --list); do
-            ln -sf /bin/busybox "./$prog"
+            if [ "$prog" != busybox ]; then
+                ln -sf /bin/busybox "./$prog"
+            fi
         done
     )
 

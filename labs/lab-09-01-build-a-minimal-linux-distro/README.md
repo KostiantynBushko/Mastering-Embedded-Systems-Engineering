@@ -12,10 +12,10 @@ tmpfs in RAM.
 
 ## Prerequisites
 
-- Host: Linux with `gcc`, `make`, `wget`, `cpio`, `gzip` and
-  `qemu-system-x86_64`
+- Host: Linux with `gcc`, `make`, `wget`, `cpio`, `gzip`, `mkfs.ext4`,
+  `mount` and `qemu-system-x86_64`
 - About 2 GB of free disk and 15 minutes for the first kernel build
-- `sudo` rights, for the loop device in step 6
+- `sudo` rights, for the loop device the build attaches in step 2
 - Reading:
   [note 1](../../modules/09-minimal-linux-distro/1.build-the-kernel.md),
   [note 2](../../modules/09-minimal-linux-distro/2.build-busybox.md),
@@ -52,9 +52,12 @@ Expected at the end:
 ```text
 == artifacts
 -rw-r--r-- 1 user user  15M ... bzImage
--rw-r--r-- 1 user user 2.6M ... initrd.img
+-rw-r--r-- 1 user user 1.3M ... initrd.img
 -rw-r--r-- 1 user user 200M ... rootfs.ext4
 ```
+
+The initramfs is gzipped, which is why it is smaller than the BusyBox
+binary it carries.
 
 ### 3. Check the artifacts
 
@@ -77,8 +80,15 @@ qemu-system-x86_64 \
     -append 'console=ttyS0 root=/dev/vda rw init=/sbin/init'
 ```
 
-Expected: the kernel log, the BusyBox init banner, and a root shell
-prompt.
+Expected: the kernel log, then the BusyBox init asking for a keypress:
+
+```text
+Please press Enter to activate this console.
+```
+
+Press Enter to get the root shell prompt.
+The init prints no version banner: the default BusyBox configuration
+sets `CONFIG_FEATURE_INIT_QUIET`, which silences it.
 
 ### 5. Prove that the root filesystem is the real one
 
