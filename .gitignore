@@ -31,3 +31,7 @@ Thumbs.db
 
 # Agent tooling (local workspace state)
 .agentworkspace.json
+
+# The skills of the project — the procedures the agent loads on demand.
+# They are local to this machine, and they are never published.
+.torvalds/skills/
