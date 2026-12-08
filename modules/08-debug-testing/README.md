@@ -2,6 +2,15 @@
 
 Finding the fault and preventing it from coming back.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Toolchain](#toolchain)
+- [Notes](#notes)
+
 ## Objective
 
 Instrument a system for observability, debug under JTAG and in production,

@@ -3,6 +3,14 @@
 The C subset that actually works on a microcontroller, and the rules that keep
 it safe once the device is shipped.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Notes](#notes)
+
 ## Objective
 
 Write C that behaves predictably on hardware: no undefined behaviour, no

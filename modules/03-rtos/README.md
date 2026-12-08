@@ -3,6 +3,15 @@
 Scheduling, synchronisation, and the timing analysis that decides whether a
 real-time system actually meets its deadlines.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Toolchain](#toolchain)
+- [Notes](#notes)
+
 ## Objective
 
 Design and reason about a concurrent firmware built on FreeRTOS (or Zephyr),

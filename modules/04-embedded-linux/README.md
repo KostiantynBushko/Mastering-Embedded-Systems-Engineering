@@ -3,6 +3,15 @@
 The Linux userspace/kernel split, and the tooling that gets a root filesystem
 onto a constrained target.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Toolchain](#toolchain)
+- [Notes](#notes)
+
 ## Objective
 
 Build and bring up a Linux-based embedded system: cross-compiled userspace,

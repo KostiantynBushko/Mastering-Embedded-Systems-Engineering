@@ -2,6 +2,15 @@
 
 Firmware from reset vector to blinking LED, with no operating system underneath.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Toolchain](#toolchain)
+- [Notes](#notes)
+
 ## Objective
 
 Bring up a Cortex-M board from scratch: startup code, memory layout, linker

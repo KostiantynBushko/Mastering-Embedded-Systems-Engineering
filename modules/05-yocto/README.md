@@ -3,6 +3,15 @@
 The OpenEmbedded build system: layer model, image recipes, and producing a
 custom Linux distribution for your hardware.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Quick reference](#quick-reference)
+- [Notes](#notes)
+
 ## Objective
 
 Build a custom Yocto image with your own package, layer, and configuration —

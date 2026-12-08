@@ -3,6 +3,15 @@
 How the device gets from power-on to running application code, and how it
 updates itself without bricking.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Toolchain](#toolchain)
+- [Notes](#notes)
+
 ## Objective
 
 Trace the full boot chain on a real board, implement a redundant A/B update

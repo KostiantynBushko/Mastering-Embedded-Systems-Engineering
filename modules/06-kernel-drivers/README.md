@@ -3,6 +3,15 @@
 Writing Linux kernel modules that talk to real hardware, and integrating them
 properly into a device tree–based platform.
 
+## Table of contents
+
+- [Objective](#objective)
+- [Prerequisites](#prerequisites)
+- [Contents](#contents)
+- [Key topics](#key-topics)
+- [Toolchain](#toolchain)
+- [Notes](#notes)
+
 ## Objective
 
 Write a character driver for a real peripheral, bind it to a device tree
