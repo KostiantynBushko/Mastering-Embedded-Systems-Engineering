@@ -16,7 +16,7 @@ layer.
   [note 1](../../modules/05-yocto/1.setup-environment.md))
 - A Poky checkout, on the `scarthgap` branch
 - The `meta-sysinfo` layer available locally at
-  `~/milproj/sys-info/meta-sysinfo`
+  `~/yocto/qemu-x86/third-party/sys-info/meta-sysinfo`
 - Prior labs: none, but
   [note 4](../../modules/05-yocto/4.add-a-third-party-meta-layer.md) is the
   reading for this lab
@@ -28,7 +28,7 @@ layer.
 Before adding anything, look at what the layer declares about itself.
 
 ```shell
-cat ~/milproj/sys-info/meta-sysinfo/conf/layer.conf
+cat ~/yocto/qemu-x86/third-party/sys-info/meta-sysinfo/conf/layer.conf
 ```
 
 Record the values of `LAYERSERIES_COMPAT_meta-sysinfo` and
@@ -58,7 +58,7 @@ The output must be the `conf/` directory you just set up.
 ### 3. Add the layer
 
 ```shell
-bitbake-layers add-layer ~/milproj/sys-info/meta-sysinfo
+bitbake-layers add-layer ~/yocto/qemu-x86/third-party/sys-info/meta-sysinfo
 ```
 
 Inspect what changed:
@@ -84,7 +84,7 @@ layer                 path                                                      
 core                  ~/yocto/qemu-x86/sources/poky/meta                                              5
 yocto                 ~/yocto/qemu-x86/sources/poky/meta-poky                                         5
 yoctobsp              ~/yocto/qemu-x86/sources/poky/meta-yocto-bsp                                    5
-meta-sysinfo          ~/milproj/sys-info/meta-sysinfo                                                 8
+meta-sysinfo          ~/yocto/qemu-x86/third-party/sys-info/meta-sysinfo                              8
 ```
 
 If `meta-sysinfo` is missing, you are building in the wrong directory.
@@ -115,7 +115,7 @@ bitbake-layers show-appends
 Expected output contains:
 
 ```text
-  ~/milproj/sys-info/meta-sysinfo/recipes-sysinfo/mcsysteminfo/mcsysteminfo_0.1.0.bbappend
+  ~/yocto/qemu-x86/third-party/sys-info/meta-sysinfo/recipes-sysinfo/mcsysteminfo/mcsysteminfo_0.1.0.bbappend
 ```
 
 Read it. It disables the systemd service so that the layer does not change
@@ -219,8 +219,8 @@ Restore the line afterwards.
 - [ ] `bitbake -e mcsysteminfo` shows `SYSTEMD_AUTO_ENABLE` as `enable`,
       set by your own layer and not by `meta-sysinfo`
 - [ ] `meta-sysinfo` is unmodified:
-      `git -C ~/milproj/sys-info/meta-sysinfo status` reports a
-      clean tree
+      `git -C ~/yocto/qemu-x86/third-party/sys-info/meta-sysinfo status`
+      reports a clean tree
 
 ## Findings
 
