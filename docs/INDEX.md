@@ -59,6 +59,17 @@ Instrument a system for observability, debug under JTAG and in production, and b
 
 - *no notes yet*
 
+### 09 — Minimal Linux Distro
+
+Produce a bootable Linux system from upstream sources and understand every step between "I downloaded a tarball" and "the kernel gave me a shell".
+
+- [Build the kernel](../modules/09-minimal-linux-distro/1.build-the-kernel.md)
+- [Build BusyBox](../modules/09-minimal-linux-distro/2.build-busybox.md)
+- [Build an initramfs](../modules/09-minimal-linux-distro/3.build-an-initramfs.md)
+- [Build a root filesystem image](../modules/09-minimal-linux-distro/4.build-a-rootfs-image.md)
+- [Boot and troubleshoot](../modules/09-minimal-linux-distro/5.boot-and-troubleshoot.md)
+
 ## Labs
 
 - [Add a third-party meta layer to a build](../labs/lab-05-01-add-a-third-party-meta-layer-to-a-build/README.md)
+- [Build a minimal Linux distribution](../labs/lab-09-01-build-a-minimal-linux-distro/README.md)

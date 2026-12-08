@@ -21,6 +21,7 @@ the part you will need when this goes wrong on a real device.
 | Lab | Title |
 |-----|-------|
 | [05-01](lab-05-01-add-a-third-party-meta-layer-to-a-build/) | Add a third-party meta layer to a build |
+| [09-01](lab-09-01-build-a-minimal-linux-distro/) | Build a minimal Linux distribution |
 
 Create one with:
 
@@ -36,3 +37,4 @@ the template filled in.
 | Lab | Module | Title | Status |
 |-----|--------|-------|--------|
 | [05-01](lab-05-01-add-a-third-party-meta-layer-to-a-build/) | 05 | Add a third-party meta layer to a build | 🔜 |
+| [09-01](lab-09-01-build-a-minimal-linux-distro/) | 09 | Build a minimal Linux distribution | 🔜 |

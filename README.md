@@ -23,6 +23,7 @@ plus labs under [`labs/`](labs/).
 | 06 | [Kernel Drivers](modules/06-kernel-drivers/) | Char/block devices, device tree, platform model, I2C/SPI, PM | 🔜 |
 | 07 | [Boot & OTA](modules/07-boot-ota/) | U-Boot, initramfs, secure boot, A/B partitions, RAUC/Mender | 🔜 |
 | 08 | [Debugging & Testing](modules/08-debug-testing/) | JTAG/GDB, tracing, perf, unit/HIL testing, CI integration | 🔜 |
+| 09 | [Minimal Linux Distro](modules/09-minimal-linux-distro/) | Kernel, BusyBox, initramfs, root filesystem — built by hand | 🚧 |
 
 Status legend: 🔜 not started · 🚧 in progress · ✅ complete
 
