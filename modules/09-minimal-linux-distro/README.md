@@ -45,7 +45,7 @@ under QEMU and explain what happens at each stage of the boot.
 1. **The boot chain** — what the bootloader hands to the kernel, and what
    the kernel hands to the first user-space process.
 2. **Kernel configuration** — what `defconfig` gives you, and the four
-   options that decide whether an initramfs and a virtio disk work at all.
+   options that decide whether an initramfs and an IDE disk work at all.
 3. **Static linking** — why a userland that must run before any library is
    mounted has to be statically linked.
 4. **BusyBox applets** — one binary, many names, and how the symlink farm
@@ -87,6 +87,18 @@ The module is derived from a working implementation kept at
 `~/NOTES/Linux-Distro/linux-distro-busybox`, which pins Linux 7.0 and
 BusyBox 1.38.0.
 The lab in this module carries a cleaned-up version of its build script.
+
+The notes pin the same two versions in `~/distro/env.sh`, which every note
+sources:
+
+```shell
+export KERNEL_VERSION=7.0
+export BUSYBOX_VERSION=1.38.0
+```
+
+The lab's build script takes the same two names as environment overrides,
+so a version pinned in the notes and a version pinned in the script are
+the same knob.
 
 ## Notes
 

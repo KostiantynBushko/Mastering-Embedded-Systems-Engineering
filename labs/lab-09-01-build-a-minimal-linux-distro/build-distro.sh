@@ -16,9 +16,14 @@
 #   BUSYBOX_VERSION  busybox release to build         (default 1.38.0)
 #   JOBS             parallel build jobs             (default nproc)
 #   ROOTFS_SIZE_MB   size of the root filesystem      (default 200)
+#   ROOT_DEV         root block device of the initramfs (default /dev/sda)
 #
 # The root filesystem step mounts a loop device and therefore needs root.
 # The script uses sudo when it is not running as root already.
+#
+# ROOT_DEV is the one place the root device is named.
+# It has to match the disk QEMU presents: "if=ide" gives /dev/sda,
+# "if=virtio" gives /dev/vda.
 
 set -euo pipefail
 
@@ -26,6 +31,7 @@ KERNEL_VERSION="${KERNEL_VERSION:-7.0}"
 BUSYBOX_VERSION="${BUSYBOX_VERSION:-1.38.0}"
 JOBS="${JOBS:-$(nproc)}"
 ROOTFS_SIZE_MB="${ROOTFS_SIZE_MB:-200}"
+ROOT_DEV="${ROOT_DEV:-/dev/sda}"
 
 OUT="${1:-$HOME/distro}"
 SRC="${OUT}/src"
@@ -160,9 +166,9 @@ mount -t proc proc /proc
 mount -t devtmpfs devtmpfs /dev
 sysctl -w kernel.printk="2 4 1 7"
 
-# The root device comes from the kernel command line: root=/dev/vda
-root_dev="$(sed -n 's/.*[[:space:]]root=\([^[:space:]]*\).*/\1/p' /proc/cmdline)"
-[ -n "$root_dev" ] || root_dev=/dev/vda
+# The root device: the disk the root filesystem lives on.
+# It is a constant, not a value read from the kernel command line.
+root_dev=@ROOT_DEV@
 
 mkdir -p /newroot
 if ! mount -t ext4 "$root_dev" /newroot; then
@@ -172,6 +178,8 @@ fi
 
 exec switch_root /newroot /sbin/init
 EOF
+    # The heredoc above is quoted, so the placeholder is substituted here.
+    sed -i "s|@ROOT_DEV@|${ROOT_DEV}|" "${OUT}/initrd/init"
     chmod +x "${OUT}/initrd/init"
 
     # The file list must be relative, or the archive has no /init.
@@ -256,9 +264,9 @@ Boot it with:
   qemu-system-x86_64 \\
     -kernel ${OUT}/bzImage \\
     -initrd ${OUT}/initrd.img \\
-    -drive file=${OUT}/rootfs.ext4,format=raw,if=virtio \\
+    -drive file=${OUT}/rootfs.ext4,format=raw,if=ide \\
     -m 512 -nographic \\
-    -append 'console=ttyS0 root=/dev/vda rw init=/sbin/init'
+    -append 'console=ttyS0 root=${ROOT_DEV} rw init=/sbin/init'
 EOF
 }
 

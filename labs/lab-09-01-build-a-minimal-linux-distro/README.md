@@ -47,6 +47,17 @@ produces three artifacts in `~/distro`.
 The kernel build is the long part — expect ten to twenty minutes the first
 time.
 
+The versions are pinned in the script and can be overridden from the
+environment:
+
+```shell
+BUSYBOX_VERSION=1.36.1 ./build-distro.sh ~/distro
+```
+
+The names are the same ones the notes use — `KERNEL_VERSION` and
+`BUSYBOX_VERSION` — so a version pinned in the notes and a version pinned
+in the script are the same knob.
+
 Expected at the end:
 
 ```text
@@ -74,10 +85,10 @@ Expected: a bootable kernel image, and an ext4 filesystem.
 qemu-system-x86_64 \
     -kernel ~/distro/bzImage \
     -initrd ~/distro/initrd.img \
-    -drive file=~/distro/rootfs.ext4,format=raw,if=virtio \
+    -drive file=~/distro/rootfs.ext4,format=raw,if=ide \
     -m 512 \
     -nographic \
-    -append 'console=ttyS0 root=/dev/vda rw init=/sbin/init'
+    -append 'console=ttyS0 root=/dev/sda rw init=/sbin/init'
 ```
 
 Expected: the kernel log, then the BusyBox init asking for a keypress:
@@ -100,7 +111,7 @@ ls /
 cat /etc/inittab
 ```
 
-Expected: `/dev/vda` mounted on `/`, and the `inittab` from the image.
+Expected: `/dev/sda` mounted on `/`, and the `inittab` from the image.
 
 ### 6. Prove that it is writable and persistent
 
@@ -121,21 +132,44 @@ The file survived because it lives on the disk image, not in RAM.
 
 ### 7. Break it on purpose
 
-Boot with a root device that does not exist:
+The root device is a constant in the initramfs `init` script, not a value
+read from the kernel command line.
+Prove it: boot with a `root=` that names a device that does not exist.
 
 ```shell
 qemu-system-x86_64 \
     -kernel ~/distro/bzImage \
     -initrd ~/distro/initrd.img \
-    -drive file=~/distro/rootfs.ext4,format=raw,if=virtio \
+    -drive file=~/distro/rootfs.ext4,format=raw,if=ide \
     -nographic \
-    -append 'console=ttyS0 root=/dev/vdz rw'
+    -append 'console=ttyS0 root=/dev/sdz rw'
 ```
 
-Expected: the message `cannot mount /dev/vdz as the root filesystem`,
+Expected: the system boots normally.
+The init script mounts `/dev/sda` from its own constant, so the wrong
+`root=` on the command line is ignored.
+
+Now break the constant itself.
+Edit the init script and rebuild the initramfs:
+
+```shell
+sed -i 's|^root_dev=.*|root_dev=/dev/sdz|' ~/distro/initrd/init
+(cd ~/distro/initrd && find . | cpio -o -H newc | gzip > ../initrd.img)
+```
+
+Boot again with the command from step 4.
+
+Expected: the message `cannot mount /dev/sdz as the root filesystem`,
 followed by a shell prompt.
-The initramfs `init` reads the root device from the kernel command line,
-so a wrong `root=` is reported by name instead of failing silently.
+The message names the device from the constant, so the failure says which
+device was wrong.
+
+Put the constant back and rebuild the initramfs before you go on:
+
+```shell
+sed -i 's|^root_dev=.*|root_dev=/dev/sda|' ~/distro/initrd/init
+(cd ~/distro/initrd && find . | cpio -o -H newc | gzip > ../initrd.img)
+```
 
 Then boot with the initramfs shell instead of the init script, and look at
 the disk from the inside:
@@ -144,19 +178,19 @@ the disk from the inside:
 qemu-system-x86_64 \
     -kernel ~/distro/bzImage \
     -initrd ~/distro/initrd.img \
-    -drive file=~/distro/rootfs.ext4,format=raw,if=virtio \
+    -drive file=~/distro/rootfs.ext4,format=raw,if=ide \
     -nographic \
     -append 'console=ttyS0 rdinit=/bin/sh'
 ```
 
 ```shell
 mount -t devtmpfs devtmpfs /dev
-ls /dev/vd*
-blkid /dev/vda
-mkdir -p /mnt && mount -t ext4 /dev/vda /mnt && ls /mnt
+ls /dev/sd*
+blkid /dev/sda
+mkdir -p /mnt && mount -t ext4 /dev/sda /mnt && ls /mnt
 ```
 
-Expected: `/dev/vda` present, the `rootfs` label, and the populated tree.
+Expected: `/dev/sda` present, the `rootfs` label, and the populated tree.
 
 Note the two details: `/dev` has to be mounted by hand, because `rdinit`
 replaced the init script that would have mounted it, and `mount` needs the
@@ -181,10 +215,10 @@ building by hand.
       `initrd.img` and `rootfs.ext4`
 - [ ] `file ~/distro/bzImage` reports a bootable kernel image
 - [ ] The system boots to a root shell with no panic
-- [ ] `mount` shows `/dev/vda` mounted on `/`
+- [ ] `mount` shows `/dev/sda` mounted on `/`
 - [ ] `/etc/inittab` from the image is visible in the running system
 - [ ] A file written to `/root` survives a reboot
-- [ ] A wrong `root=` parameter produces an error that names the device
+- [ ] A wrong root device in the init script produces an error that names the device
 - [ ] `rdinit=/bin/sh` gives a shell even when the init script is broken
 - [ ] The size of each artifact is recorded in the findings
 
