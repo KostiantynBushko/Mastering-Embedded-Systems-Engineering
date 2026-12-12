@@ -29,6 +29,7 @@ under QEMU and explain what happens at each stage of the boot.
 - Module 04 (embedded Linux) — the kernel/userspace split
 - A Linux host with a C toolchain, `make`, `wget`, `cpio` and `qemu-system-x86_64`
 - Roughly 2 GB of free disk and 15 minutes for the first kernel build
+- Another 2 GB and 15 minutes for the second kernel of note 6
 
 ## Contents
 
@@ -39,6 +40,7 @@ under QEMU and explain what happens at each stage of the boot.
 | 3 | [Build an initramfs](3.build-an-initramfs.md) | The first user-space process, and packing a `cpio` archive |
 | 4 | [Build a root filesystem image](4.build-a-rootfs-image.md) | Loop devices, `mkfs.ext4`, populating the tree, and `switch_root` |
 | 5 | [Boot and troubleshoot](5.boot-and-troubleshoot.md) | Kernel command line, QEMU flags, and the failures you will hit |
+| 6 | [Prepare a bootable USB stick](6.prepare-a-usb-stick.md) | The distribution on removable media, in three layouts |
 
 ## Key topics
 
@@ -60,6 +62,10 @@ under QEMU and explain what happens at each stage of the boot.
    must be unmounted.
 9. **Failure diagnosis** — reading a panic message and mapping it back to
    the configuration option that caused it.
+10. **The built-in initramfs** — `CONFIG_INITRAMFS_SOURCE`, and how the
+    kernel build packs a directory tree into the image.
+11. **Removable media** — the EFI System Partition, the removable-media
+    boot path, and why a stick is written as an image file first.
 
 ## The three artifacts
 

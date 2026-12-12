@@ -68,6 +68,7 @@ Produce a bootable Linux system from upstream sources and understand every step 
 - [Build an initramfs](../modules/09-minimal-linux-distro/3.build-an-initramfs.md)
 - [Build a root filesystem image](../modules/09-minimal-linux-distro/4.build-a-rootfs-image.md)
 - [Boot and troubleshoot](../modules/09-minimal-linux-distro/5.boot-and-troubleshoot.md)
+- [Prepare a bootable USB stick](../modules/09-minimal-linux-distro/6.prepare-a-usb-stick.md)
 
 ## Labs
 
