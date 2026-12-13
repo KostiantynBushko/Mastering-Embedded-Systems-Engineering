@@ -3,7 +3,7 @@
 # new-note.sh - create a new numbered note inside a module directory.
 #
 # Usage: new-note.sh <module-dir> <title>
-# Example: new-note.sh 05-yocto "Add a systemd service"
+# Example: new-note.sh 02-yocto "Add a systemd service"
 
 set -euo pipefail
 

@@ -5,17 +5,17 @@
 Notes live in `modules/NN-topic/` and are numbered in reading order:
 
 ```text
-modules/05-yocto/1.setup-environment.md
-modules/05-yocto/2.build-image.md
+modules/02-yocto/1.setup-environment.md
+modules/02-yocto/2.build-image.md
 ```
 
 To add one, use the helper — it picks the next free number automatically:
 
 ```shell
-make new-note MODULE=05-yocto TITLE="Add a systemd service"
+make new-note MODULE=02-yocto TITLE="Add a systemd service"
 ```
 
-This creates `modules/05-yocto/<N>.add-a-systemd-service.md` with a starter
+This creates `modules/02-yocto/<N>.add-a-systemd-service.md` with a starter
 template and generates its table of contents.
 
 ## Adding a module
@@ -30,7 +30,7 @@ template and generates its table of contents.
 Labs go in `labs/` and are prefixed with the module number:
 
 ```text
-labs/lab-05-01-build-core-image-minimal/
+labs/lab-02-01-build-core-image-minimal/
 ```
 
 Each lab directory contains a `README.md` with:

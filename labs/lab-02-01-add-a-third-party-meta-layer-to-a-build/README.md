@@ -1,7 +1,7 @@
 # Add a third-party meta layer to a build
 
-**Module:** 05
-**Lab:** 05-01
+**Module:** 02
+**Lab:** 02-01
 
 ## Goal
 
@@ -13,12 +13,12 @@ layer.
 ## Prerequisites
 
 - Host: Linux with the Yocto host dependencies (see
-  [note 1](../../modules/05-yocto/1.setup-environment.md))
+  [note 1](../../modules/02-yocto/1.setup-environment.md))
 - A Poky checkout, on the `scarthgap` branch
 - The `meta-sysinfo` layer available locally at
   `~/yocto/qemu-x86/third-party/sys-info/meta-sysinfo`
 - Prior labs: none, but
-  [note 4](../../modules/05-yocto/4.add-a-third-party-meta-layer.md) is the
+  [note 4](../../modules/02-yocto/4.add-a-third-party-meta-layer.md) is the
   reading for this lab
 
 ## Steps

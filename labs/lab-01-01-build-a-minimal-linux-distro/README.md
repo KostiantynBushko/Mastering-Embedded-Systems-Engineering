@@ -1,7 +1,7 @@
 # Build a minimal Linux distribution
 
-**Module:** 09
-**Lab:** 09-01
+**Module:** 01
+**Lab:** 01-01
 
 ## Goal
 
@@ -17,11 +17,11 @@ tmpfs in RAM.
 - About 2 GB of free disk and 15 minutes for the first kernel build
 - `sudo` rights, for the loop device the build attaches in step 2
 - Reading:
-  [note 1](../../modules/09-minimal-linux-distro/1.build-the-kernel.md),
-  [note 2](../../modules/09-minimal-linux-distro/2.build-busybox.md),
-  [note 3](../../modules/09-minimal-linux-distro/3.build-an-initramfs.md),
-  [note 4](../../modules/09-minimal-linux-distro/4.build-a-rootfs-image.md),
-  [note 5](../../modules/09-minimal-linux-distro/5.boot-and-troubleshoot.md)
+  [note 1](../../modules/01-minimal-linux-distro/1.build-the-kernel.md),
+  [note 2](../../modules/01-minimal-linux-distro/2.build-busybox.md),
+  [note 3](../../modules/01-minimal-linux-distro/3.build-an-initramfs.md),
+  [note 4](../../modules/01-minimal-linux-distro/4.build-a-rootfs-image.md),
+  [note 5](../../modules/01-minimal-linux-distro/5.boot-and-troubleshoot.md)
 
 ## Steps
 
@@ -116,7 +116,7 @@ Expected: `/dev/sda` mounted on `/`, and the `inittab` from the image.
 ### 6. Prove that it is writable and persistent
 
 ```shell
-echo "lab 09-01" > /root/proof.txt
+echo "lab 01-01" > /root/proof.txt
 cat /root/proof.txt
 ```
 
@@ -127,7 +127,7 @@ command, and check the file:
 cat /root/proof.txt
 ```
 
-Expected: `lab 09-01`.
+Expected: `lab 01-01`.
 The file survived because it lives on the disk image, not in RAM.
 
 ### 7. Break it on purpose
@@ -206,7 +206,7 @@ du -sh ~/distro/rootfs.ext4
 
 Record the numbers in the findings section below.
 Compare them with the size of a `core-image-minimal` from
-[module 05](../../modules/05-yocto/2.build-image.md) — that is the value of
+[module 02](../../modules/02-yocto/2.build-image.md) — that is the value of
 building by hand.
 
 ## Verification

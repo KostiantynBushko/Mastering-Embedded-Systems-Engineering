@@ -47,7 +47,7 @@ toc: ## Regenerate the table of contents of every note
 toc-check: ## Verify that every table of contents is up to date
 	@./scripts/gen-toc.py --check
 
-new-note: ## Create a new note: make new-note MODULE=05-yocto TITLE="..."
+new-note: ## Create a new note: make new-note MODULE=02-yocto TITLE="..."
 	@if [ -z "$(MODULE)" ] || [ -z "$(TITLE)" ]; then \
 		echo "error: usage: make new-note MODULE=<module-dir> TITLE=\"<title>\""; \
 		exit 1; \
@@ -55,7 +55,7 @@ new-note: ## Create a new note: make new-note MODULE=05-yocto TITLE="..."
 	@./scripts/new-note.sh "$(MODULE)" "$(TITLE)"
 	@./scripts/gen-toc.py "$(MODULE_DIR)/$(MODULE)"
 
-new-lab: ## Create a new lab: make new-lab MODULE=05 TITLE="..."
+new-lab: ## Create a new lab: make new-lab MODULE=02 TITLE="..."
 	@if [ -z "$(MODULE)" ] || [ -z "$(TITLE)" ]; then \
 		echo "error: usage: make new-lab MODULE=<module-number> TITLE=\"<title>\""; \
 		exit 1; \

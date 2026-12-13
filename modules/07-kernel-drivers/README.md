@@ -1,4 +1,4 @@
-# Module 06 — Kernel Drivers
+# Module 07 — Kernel Drivers
 
 Writing Linux kernel modules that talk to real hardware, and integrating them
 properly into a device tree–based platform.
@@ -19,8 +19,8 @@ node, and expose it to userspace through a stable ABI.
 
 ## Prerequisites
 
-- Module 04 (embedded Linux)
-- Module 02 (MMIO and interrupts)
+- Module 06 (embedded Linux)
+- Module 04 (MMIO and interrupts)
 - C kernel API fluency
 
 ## Contents
@@ -54,4 +54,4 @@ make -C /path/to/linux ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules
 
 ## Notes
 
-*Not started yet. Use `make new-note MODULE=06-kernel-drivers TITLE="..."`.*
+*Not started yet. Use `make new-note MODULE=07-kernel-drivers TITLE="..."`.*

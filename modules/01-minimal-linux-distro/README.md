@@ -1,4 +1,4 @@
-# Module 09 — Minimal Linux Distro
+# Module 01 — Minimal Linux Distro
 
 Build a Linux distribution from nothing: kernel, userland, init, and a
 root filesystem image — every artifact produced by hand, with no build
@@ -26,7 +26,7 @@ under QEMU and explain what happens at each stage of the boot.
 
 ## Prerequisites
 
-- Module 04 (embedded Linux) — the kernel/userspace split
+- Module 06 (embedded Linux) — the kernel/userspace split
 - A Linux host with a C toolchain, `make`, `wget`, `cpio` and `qemu-system-x86_64`
 - Roughly 2 GB of free disk and 15 minutes for the first kernel build
 - Another 2 GB and 15 minutes for the second kernel of note 6
@@ -108,5 +108,5 @@ the same knob.
 
 ## Notes
 
-Use `make new-note MODULE=09-minimal-linux-distro TITLE="..."` to continue
+Use `make new-note MODULE=01-minimal-linux-distro TITLE="..."` to continue
 this module.
