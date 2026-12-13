@@ -1,4 +1,4 @@
-# Module 01 — C for Embedded Systems
+# Module 03 — C for Embedded Systems
 
 The C subset that actually works on a microcontroller, and the rules that keep
 it safe once the device is shipped.
@@ -42,5 +42,5 @@ hidden memory traffic, and no surprises from the compiler's optimiser.
 
 ## Notes
 
-*This module has not been started yet. Use `make new-note MODULE=01-c-embedded
+*This module has not been started yet. Use `make new-note MODULE=03-c-embedded
 TITLE="..."` to create the first one.*

@@ -1,4 +1,4 @@
-# Module 03 — RTOS
+# Module 05 — RTOS
 
 Scheduling, synchronisation, and the timing analysis that decides whether a
 real-time system actually meets its deadlines.
@@ -19,8 +19,8 @@ and demonstrate that worst-case execution time fits inside the deadline.
 
 ## Prerequisites
 
-- Module 01 (embedded C)
-- Module 02 (bare-metal ARM — interrupts and timers)
+- Module 03 (embedded C)
+- Module 04 (bare-metal ARM — interrupts and timers)
 
 ## Contents
 
@@ -53,4 +53,4 @@ arm-none-eabi-gcc --version
 
 ## Notes
 
-*Not started yet. Use `make new-note MODULE=03-rtos TITLE="..."`.*
+*Not started yet. Use `make new-note MODULE=05-rtos TITLE="..."`.*

@@ -15,15 +15,15 @@ plus labs under [`labs/`](labs/).
 
 | # | Module | Focus | Status |
 |---|--------|-------|--------|
-| 01 | [C for Embedded](modules/01-c-embedded/) | Language subset, memory model, volatile, MISRA C, toolchains | 🔜 |
-| 02 | [Bare-Metal ARM](modules/02-bare-metal-arm/) | Cortex-M startup, linker scripts, MMIO, interrupts, clock trees | 🔜 |
-| 03 | [RTOS](modules/03-rtos/) | FreeRTOS/Zephyr, tasks, queues, sync primitives, timing analysis | 🔜 |
-| 04 | [Embedded Linux](modules/04-embedded-linux/) | Kernel/userspace split, init, filesystems, Buildroot, networking | 🔜 |
-| 05 | [Yocto](modules/05-yocto/) | Layer model, image building, custom meta-layers, SDK | 🚧 |
-| 06 | [Kernel Drivers](modules/06-kernel-drivers/) | Char/block devices, device tree, platform model, I2C/SPI, PM | 🔜 |
-| 07 | [Boot & OTA](modules/07-boot-ota/) | U-Boot, initramfs, secure boot, A/B partitions, RAUC/Mender | 🔜 |
-| 08 | [Debugging & Testing](modules/08-debug-testing/) | JTAG/GDB, tracing, perf, unit/HIL testing, CI integration | 🔜 |
-| 09 | [Minimal Linux Distro](modules/09-minimal-linux-distro/) | Kernel, BusyBox, initramfs, root filesystem — built by hand | 🚧 |
+| 01 | [Minimal Linux Distro](modules/01-minimal-linux-distro/) | Kernel, BusyBox, initramfs, root filesystem — built by hand | 🚧 |
+| 02 | [Yocto](modules/02-yocto/) | Layer model, image building, custom meta-layers, SDK | 🚧 |
+| 03 | [C for Embedded](modules/03-c-embedded/) | Language subset, memory model, volatile, MISRA C, toolchains | 🔜 |
+| 04 | [Bare-Metal ARM](modules/04-bare-metal-arm/) | Cortex-M startup, linker scripts, MMIO, interrupts, clock trees | 🔜 |
+| 05 | [RTOS](modules/05-rtos/) | FreeRTOS/Zephyr, tasks, queues, sync primitives, timing analysis | 🔜 |
+| 06 | [Embedded Linux](modules/06-embedded-linux/) | Kernel/userspace split, init, filesystems, Buildroot, networking | 🔜 |
+| 07 | [Kernel Drivers](modules/07-kernel-drivers/) | Char/block devices, device tree, platform model, I2C/SPI, PM | 🔜 |
+| 08 | [Boot & OTA](modules/08-boot-ota/) | U-Boot, initramfs, secure boot, A/B partitions, RAUC/Mender | 🔜 |
+| 09 | [Debugging & Testing](modules/09-debug-testing/) | JTAG/GDB, tracing, perf, unit/HIL testing, CI integration | 🔜 |
 
 Status legend: 🔜 not started · 🚧 in progress · ✅ complete
 
@@ -51,7 +51,7 @@ Status legend: 🔜 not started · 🚧 in progress · ✅ complete
 1. **Read the note.** Each note is self-contained: concept → why it matters →
    how to apply it on real hardware or in an emulator.
 2. **Do the lab.** Labs live in [`labs/`](labs/) and are numbered to match the
-   module they belong to (`lab-05-01-*`).
+   module they belong to (`lab-02-01-*`).
 3. **Record findings.** Add what you measured, what broke, and the fix to the
    bottom of the lab file. The notes are the deliverable.
 
@@ -83,7 +83,7 @@ The labs assume a Linux host with:
 | `qemu-system-*` | target emulation (Cortex-M, ARM64, x86) | `qemu-system-arm --version` |
 | `bitbake` | Yocto builds (via `poky`) | `bitbake --version` |
 
-Missing `bitbake`? See [module 05 note 1](modules/05-yocto/1.setup-environment.md)
+Missing `bitbake`? See [module 02 note 1](modules/02-yocto/1.setup-environment.md)
 for the Poky setup.
 
 ---

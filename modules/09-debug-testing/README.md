@@ -1,4 +1,4 @@
-# Module 08 — Debugging & Testing
+# Module 09 — Debugging & Testing
 
 Finding the fault and preventing it from coming back.
 
@@ -53,4 +53,4 @@ valgrind --version
 
 ## Notes
 
-*Not started yet. Use `make new-note MODULE=08-debug-testing TITLE="..."`.*
+*Not started yet. Use `make new-note MODULE=09-debug-testing TITLE="..."`.*

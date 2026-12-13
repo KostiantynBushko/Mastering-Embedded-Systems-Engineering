@@ -1,4 +1,4 @@
-# Module 07 — Boot & OTA
+# Module 08 — Boot & OTA
 
 How the device gets from power-on to running application code, and how it
 updates itself without bricking.
@@ -19,8 +19,8 @@ scheme, and verify a failed update rolls back safely.
 
 ## Prerequisites
 
-- Module 04 (embedded Linux)
-- Module 05 (Yocto — for producing the images)
+- Module 06 (embedded Linux)
+- Module 02 (Yocto — for producing the images)
 - Basic storage concepts: partitions, MTD, eMMC, and UFS
 
 ## Contents
@@ -60,4 +60,4 @@ strings u-boot.bin | grep -i bootcmd
 
 ## Notes
 
-*Not started yet. Use `make new-note MODULE=07-boot-ota TITLE="..."`.*
+*Not started yet. Use `make new-note MODULE=08-boot-ota TITLE="..."`.*

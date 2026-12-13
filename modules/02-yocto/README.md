@@ -1,4 +1,4 @@
-# Module 05 — Yocto
+# Module 02 — Yocto
 
 The OpenEmbedded build system: layer model, image recipes, and producing a
 custom Linux distribution for your hardware.
@@ -19,7 +19,7 @@ and understand exactly what happens between `bitbake` and the resulting image.
 
 ## Prerequisites
 
-- Module 04 (embedded Linux)
+- Module 06 (embedded Linux)
 - A Linux host with the build dependencies installed
 
 ## Contents
@@ -69,4 +69,4 @@ bitbake -c diffconfig linux-yocto   # dump the change as a fragment
 
 ## Notes
 
-Use `make new-note MODULE=05-yocto TITLE="..."` to continue this module.
+Use `make new-note MODULE=02-yocto TITLE="..."` to continue this module.

@@ -1,4 +1,4 @@
-# Module 04 — Embedded Linux
+# Module 06 — Embedded Linux
 
 The Linux userspace/kernel split, and the tooling that gets a root filesystem
 onto a constrained target.
@@ -20,8 +20,8 @@ on the target.
 
 ## Prerequisites
 
-- Module 01 (embedded C)
-- Module 02 (ARM architecture basics — ARM32 vs AArch64)
+- Module 03 (embedded C)
+- Module 04 (ARM architecture basics — ARM32 vs AArch64)
 - Comfortable with a Linux host and shell
 
 ## Contents
@@ -54,4 +54,4 @@ docker --version
 
 ## Notes
 
-*Not started yet. Use `make new-note MODULE=04-embedded-linux TITLE="..."`.*
+*Not started yet. Use `make new-note MODULE=06-embedded-linux TITLE="..."`.*

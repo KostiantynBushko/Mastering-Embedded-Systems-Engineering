@@ -1,4 +1,4 @@
-# Module 02 — Bare-Metal ARM (Cortex-M)
+# Module 04 — Bare-Metal ARM (Cortex-M)
 
 Firmware from reset vector to blinking LED, with no operating system underneath.
 
@@ -18,7 +18,7 @@ script, peripheral configuration, and a working interrupt handler.
 
 ## Prerequisites
 
-- Module 01 (embedded C fundamentals)
+- Module 03 (embedded C fundamentals)
 - Basic digital electronics: voltage levels, clocking, reset
 
 ## Contents
@@ -53,4 +53,4 @@ arm-none-eabi-objdump -h build/app.elf
 
 ## Notes
 
-*Not started yet. Use `make new-note MODULE=02-bare-metal-arm TITLE="..."`.*
+*Not started yet. Use `make new-note MODULE=04-bare-metal-arm TITLE="..."`.*
