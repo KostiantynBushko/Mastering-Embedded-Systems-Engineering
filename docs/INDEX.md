@@ -27,6 +27,7 @@ Build a custom Yocto image with your own package, layer, and configuration — a
 - [Create meta layer](../modules/02-yocto/3.create-meta-layer.md)
 - [Add a third-party meta layer](../modules/02-yocto/4.add-a-third-party-meta-layer.md)
 - [Kernel config fragment](../modules/02-yocto/5.kernel-config-fragment.md)
+- [Flash the image to a USB stick](../modules/02-yocto/6.flash-the-image-to-a-usb-stick.md)
 
 ### 03 — C for Embedded Systems
 
