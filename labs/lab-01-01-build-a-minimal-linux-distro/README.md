@@ -120,7 +120,7 @@ echo "lab 01-01" > /root/proof.txt
 cat /root/proof.txt
 ```
 
-Power the machine off with `poweroff -f`, boot it again with the same
+Power the machine off with `poweroff`, boot it again with the same
 command, and check the file:
 
 ```shell
@@ -129,6 +129,12 @@ cat /root/proof.txt
 
 Expected: `lab 01-01`.
 The file survived because it lives on the disk image, not in RAM.
+
+`poweroff` and not `poweroff -f`: the plain command runs the `::shutdown`
+action from `/etc/inittab`, which is the `umount -a -r` from note 4, so the
+filesystem is clean when the machine stops.
+`-f` halts without it, and the next boot reports
+`EXT4-fs (sda): warning: mounting unchecked fs`.
 
 ### 7. Break it on purpose
 
